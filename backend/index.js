@@ -1,8 +1,9 @@
+require("dotenv").config()
 const express = require("express");
 const mongoose = require("mongoose");
 const cors = require("cors");
 const authRoutes = require("./Routes/authRoutes")
-require("dotenv").config()
+
 
 const app = express();
 
@@ -12,7 +13,9 @@ app.use(express.json());
 app.use("/api", authRoutes)
 
 const PORT = process.env.PORT || 7000;
-const MONGO_URL = "mongodb://localhost:27017/lume"
+const MONGO_URL = process.env.MONGO_URI;
+
+console.log("Mongo URI:", JSON.stringify(MONGO_URL?.slice(0, 20)));
 
 app.get("/", (req, res) => {
    res.send("Backend is running")
