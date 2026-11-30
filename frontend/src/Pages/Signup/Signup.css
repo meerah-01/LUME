@@ -97,4 +97,7 @@ input:focus{
   input{
     width: 300px;
   }
+   .passwordLabel{
+    width: 300px;
+  }
 }
