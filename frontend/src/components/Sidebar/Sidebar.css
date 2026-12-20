@@ -4,19 +4,23 @@
   z-index: 1000;
   top: 0;
   right: 0;
+  bottom: 0;
   width: min(280px, 85vw);
-  height: 100vh;
-  height: 100dvh;
-  padding: 10px;
+  height: auto;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 20px;
   background-color: #FBF4ED;
   transform: translateX(100%);
   transition: transform 0.4s ease;
+  overflow-y: auto;
 }
 .close{
   background-color: transparent;
   border: none;
   font-size: 20px;
   color: #382A23;
+  cursor: pointer;
 }
 .sidebar.active {
   transform: translateX(0);
