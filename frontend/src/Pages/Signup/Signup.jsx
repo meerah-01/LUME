@@ -72,12 +72,12 @@ export function Signup() {
             <div className='signupForm'>
               <label htmlFor="name">Full Name </label>
               <input type="text" id='name' value={name}
-                onChange={(e) => setName(e.target.value)} />
+                onChange={(e) => setName(e.target.value)} required/>
             </div>
             <div className='signupForm'>
               <label htmlFor="email">Email </label>
               <input type="email" id='email' value={email}
-                onChange={(e) => setEmail(e.target.value)} />
+                onChange={(e) => setEmail(e.target.value)} required/>
             </div>
             <div className='signupForm'>
               <div className='passwordLabel'>
@@ -85,7 +85,7 @@ export function Signup() {
                 <button type="button" onClick={showPassword}>{active ? <FontAwesomeIcon icon="fa-solid fa-eye"/> : <FontAwesomeIcon icon="fa-solid fa-eye-slash"/>}</button>
                </div>
               <input type={active ? "password" : "text"} id='password' value={password}
-                onChange={(e) => setPassword(e.target.value)} />
+                onChange={(e) => setPassword(e.target.value)} required/>
             </div>
             <button type="submit" className='signBtn'>Sign Up</button>
           </form>
