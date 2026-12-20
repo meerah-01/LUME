@@ -12,7 +12,7 @@ export function Sidebar({isOpen, setIsOpen}) {
   return (
     <>
      <div className={`sidebar ${isOpen ? 'active' : ''}`}>
-      <button onClick={() => setIsOpen(true)} className='close'>
+      <button onClick={() => setIsOpen(false)} className='close'>
       <FontAwesomeIcon icon="fa-solid fa-x"/>
       </button>
       <div className='sidebarLinks'>
