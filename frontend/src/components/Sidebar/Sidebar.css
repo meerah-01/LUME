@@ -4,7 +4,7 @@
   z-index: 1000;
   right: 0px;
   width: 280px;
-  height: 100vh;
+  min-height: 100vh;
   top: 0;
   padding: 10px 0px;
   background-color: #FBF4ED;
