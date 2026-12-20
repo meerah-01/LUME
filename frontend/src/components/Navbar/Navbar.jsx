@@ -26,7 +26,7 @@ export function Navbar ({count}) {
             <li><a href="#">Products</a></li>
             <li><a href="#">Contact Us</a></li>
           </ul>
-          <button onClick={() => setIsOpen(false)}>
+          <button onClick={() => setIsOpen(true)}>
             <FontAwesomeIcon icon="fa-solid fa-bars" className='hamburger'/>
           </button>
           <div className='cart'>
