@@ -1,103 +1,239 @@
+* {
+  box-sizing: border-box;
+}
+
 .signupContainer {
   display: flex;
   width: 100%;
-  height: 100vh;
-  box-sizing: border-box;
-  justify-content: space-between;
+  min-height: 100vh;
+  justify-content: center;
   align-items: center;
-  padding: 40px 150px;
+  padding: 40px clamp(20px, 8vw, 150px);
   font-family: 'Karla', serif;
   color: #382A23;
 }
 .leftSide,
 .rightSide {
   flex: 1;
+  min-width: 0;
 }
-.leftSide{
+
+.leftSide {
   display: flex;
-  height: 100%;
+  min-height: 550px;
   justify-content: flex-end;
-  border-radius: 15px 0px 0px 15px;
+  overflow: hidden;
+  border-radius: 15px 0 0 15px;
 }
-.rightSide {
-  display: flex;
-  justify-content: center;
-  height: 100%;
-  background-color: white;
-  padding: 0px 30px;
-  border-radius: 0px 15px 15px 0px;
-}
-.rightSide p{
-  margin-top: -10px;
-}
+
 .leftSide img {
   object-fit: cover;
   width: 100%;
+  height: 100%;
   border-radius: inherit;
 }
-.rightSide,
+
+.rightSide {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 550px;
+  background-color: white;
+  padding: 40px clamp(20px, 3vw, 45px);
+  border-radius: 0 15px 15px 0;
+}
+
+.rightSide h2 {
+  font-size: clamp(25px, 2.5vw, 32px);
+  margin-bottom: 20px;
+}
+
+.rightSide p {
+  margin-top: -10px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
 form {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 25px;
+  width: 100%;
 }
+
 .signupForm {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 12px;
+  width: 100%;
 }
-label{
+
+label {
   font-family: 'Karla', serif;
   color: #382A23;
   margin-bottom: -5px;
 }
+
 input {
-  width: 400px;
+  width: 100%;
+  max-width: 400px;
   border: none;
   background-color: transparent;
   border-bottom: 1px solid black;
+  padding: 10px 0;
+  font-family: inherit;
+  font-size: 15px;
 }
-input:focus{
+
+input:focus {
   outline: none;
+  border-bottom: 2px solid #896A56;
 }
-.passwordLabel{
-  width: 400px;
+
+.passwordLabel {
+  width: 100%;
+  max-width: 400px;
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
-.passwordLabel button{
+
+.passwordLabel button {
   background-color: transparent;
   border: none;
   cursor: pointer;
-  padding-top: 10px; 
+  padding: 5px;
+  color: #382A23;
+  font-size: 15px;
 }
-.signBtn{
+
+.signBtn {
   border: none;
   padding: 12px 40px;
   background-color: #382A23;
   color: #fcf8f3;
-  width: 300px;
+  width: 100%;
+  max-width: 300px;
   border-radius: 20px;
   margin-top: 10px;
-}
-.errorMessage{
-  color: red;
+  cursor: pointer;
+  font-family: inherit;
   font-size: 15px;
+  transition: background-color 0.3s ease;
+}
+
+.signBtn:hover {
+  background-color: #896A56;
+}
+
+.errorMessage {
+  color: red;
+  font-size: 14px;
+  min-height: 18px;
+}
+
+@media (max-width: 1024px) {
+
+  .signupContainer {
+    padding: 30px 40px;
+  }
+
+  .leftSide,
+  .rightSide {
+    min-height: 500px;
+  }
+
+  .rightSide {
+    padding: 30px 25px;
+  }
+
 }
 
 @media (max-width: 768px) {
-  .signupContainer{
-    padding: 50px 15px;
-    border-radius: 15px;
+
+  .signupContainer {
+    min-height: 100vh;
+    padding: 30px 20px;
+    justify-content: center;
   }
-  .leftSide{
+
+  .leftSide {
     display: none;
   }
-  input{
-    width: 300px;
+
+  .rightSide {
+    flex: unset;
+    width: 100%;
+    max-width: 500px;
+    min-height: auto;
+    padding: 40px 30px;
+    border-radius: 15px;
   }
-   .passwordLabel{
-    width: 300px;
+
+  .rightSide h2 {
+    font-size: 30px;
   }
+
+  input,
+  .passwordLabel {
+    max-width: 100%;
+  }
+
+  .signBtn {
+    max-width: 100%;
+  }
+
+}
+
+@media (max-width: 480px) {
+
+  .signupContainer {
+    padding: 15px;
+    align-items: center;
+  }
+
+  .rightSide {
+    padding: 30px 20px;
+  }
+
+  .rightSide h2 {
+    font-size: 27px;
+  }
+
+  .rightSide p {
+    font-size: 14px;
+  }
+
+  form {
+    gap: 22px;
+  }
+
+  .signupForm {
+    gap: 10px;
+  }
+
+  input {
+    font-size: 14px;
+  }
+
+  .signBtn {
+    padding: 12px 20px;
+  }
+
+}
+
+@media (max-width: 350px) {
+
+  .signupContainer {
+    padding: 10px;
+  }
+
+  .rightSide {
+    padding: 25px 15px;
+  }
+
+  .rightSide h2 {
+    font-size: 24px;
+  }
+
 }
