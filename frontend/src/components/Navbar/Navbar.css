@@ -22,13 +22,13 @@
 } 
 .nav-links{
   display: flex;
-  gap: 20px;
+  gap: 15px;
 }
 li  {
   list-style: none;
 }
-li a {
-  color: black;
+.navlink, .linkFooter{
+  color: #382A23;
   text-decoration: none;
 }
 .icon h1{

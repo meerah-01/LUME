@@ -1,5 +1,7 @@
 import './Navbar.css'
 import { Sidebar } from '../Sidebar/Sidebar'
+import { useNavigate } from 'react-router-dom'
+import { HashLink } from 'react-router-hash-link'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { library } from '@fortawesome/fontawesome-svg-core'
 
@@ -12,6 +14,8 @@ library.add(fas, far, fab)
 
 export function Navbar ({count}) {
   const [isOpen, setIsOpen] = useState(false)
+
+  const navigate = useNavigate()
   
   return (
      <>
@@ -21,17 +25,18 @@ export function Navbar ({count}) {
         </div>
         <div className='links'>
           <ul className="nav-links">
-            <li><a href="#">Home</a></li>
-            <li><a href="#">About</a></li>
-            <li><a href="#">Products</a></li>
-            <li><a href="#">Contact Us</a></li>
+            <HashLink smooth to="/home" className='navlink'> Home </HashLink>
+            <HashLink smooth to="/home#about" className='navlink'> About </HashLink>
+            <HashLink smooth to="/home#products" className='navlink'> Products </HashLink>
+            <HashLink smooth to="/home#footer" className='navlink'> Contact Us </HashLink>
           </ul>
-          <button onClick={() => setIsOpen(false)}>
+          <button onClick={() => setIsOpen(true)}>
             <FontAwesomeIcon icon="fa-solid fa-bars" className='hamburger'/>
           </button>
           <div className='cart'>
             <p className='increment'>{count}</p>
-             <button className='cartBtn'><FontAwesomeIcon icon="fa-solid fa-cart-shopping" />
+             <button className='cartBtn'
+             onClick={() => navigate('/checkout')}><FontAwesomeIcon icon="fa-solid fa-cart-shopping" />
           </button>
           </div>
         </div>

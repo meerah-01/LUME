@@ -1,4 +1,5 @@
 import './Footer.css'
+import { HashLink } from 'react-router-hash-link'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { library } from '@fortawesome/fontawesome-svg-core'
 
@@ -11,7 +12,7 @@ library.add(fas, far, fab)
 export function Footer () {
   return (
     <>
-    <div className='footer'>
+    <div className='footer' id='footer'>
       <div className='footerLinks'>
         <div className='link'>
           <h3>Lum&eacute;</h3>
@@ -19,15 +20,14 @@ export function Footer () {
         </div>
         <div className='link'>
           <h4>Navigation</h4>
-          <p>Home</p>
-          <p>About</p>
-          <p>Products</p>
+          <p><HashLink smooth to="/home" className='linkFooter'>Home</HashLink></p>
+          <p><HashLink smooth to="/home#about" className='linkFooter'>About</HashLink></p>
+          <p><HashLink smooth to="/home#products" className='linkFooter'>Products</HashLink></p>
         </div>
         <div className='link'>
           <h4>Quick Link</h4>
-          <p>Cart</p>
-          <p>Products</p>
-          <p>Collections</p>
+          <p><HashLink smooth to="/checkout" className='linkFooter'>Cart</HashLink></p>
+          <p><HashLink smooth to="/home#products" className='linkFooter'>Products</HashLink> </p>
         </div>
         <div className='link'>
          <h4>Contact</h4>

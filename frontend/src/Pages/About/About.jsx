@@ -4,7 +4,7 @@ import about from '../../assets/about.JPG'
 export function About () {
   return (
     <>
-     <div className='about'>
+     <div className='about' id='about'>
         <div className='aboutPic'>
           <img src={about} className='aboutImage'/>
         </div>

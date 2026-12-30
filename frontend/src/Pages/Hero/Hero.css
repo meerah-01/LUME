@@ -1,107 +1,191 @@
-.hero, .about{
+.hero,
+.about {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 10px;
+  gap: 40px;
 }
-.hero{
-  padding: 20px 40px;
+.hero {
+  padding: 40px clamp(20px, 5vw, 80px);
+  min-height: 450px;
 }
-.about{
+.about {
   background-color: #F1E2D4;
-  padding: 20px 60px;
-  margin: 10px 0px;
+  padding: 40px clamp(20px, 5vw, 80px);
+  margin: 10px 0;
 }
-.heroText, .aboutText p{
-  font-size: 17px;
+.heroText,
+.aboutText {
+  flex: 1;
+  min-width: 0;
 }
-.heroText h2{
-  font-size: 30px;
+
+.heroText p,
+.aboutText p {
+  font-size: clamp(14px, 1.2vw, 17px);
+  line-height: 1.6;
+}
+
+.heroText h2,
+.aboutText h2 {
+  font-size: clamp(28px, 3vw, 42px);
   font-weight: 900;
   font-family: 'Cormorant Garamond', serif;
+  line-height: 1.1;
 }
-.aboutText h2{
-  font-family: 'Cormorant Garamond', serif;
-}
-.heroText button{
+
+.heroText button {
   border: none;
   background-color: #896A56;
   color: #FCF8F3;
-  padding: 10px 20px;
+  padding: 12px 24px;
   border-radius: 20px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.3s ease;
 }
-.heroPic, .aboutPic{
-  width: 100%;
+
+.heroText button:hover {
+  background-color: #6F5140;
+}
+.heroPic,
+.aboutPic {
+  flex: 1;
+  min-width: 0;
   display: flex;
 }
-.heroPic{
+.heroPic {
   justify-content: flex-end;
 }
-.aboutPic{
+.aboutPic {
   justify-content: flex-start;
 }
-.heroImage, .aboutImage{
+.heroImage,
+.aboutImage {
+  display: block;
+  height: auto;
+  max-width: 100%;
   border-radius: 20px;
+  object-fit: cover;
 }
-.heroImage{
- width: 50%;
+
+.heroImage {
+  width: 85%;
+  max-height: 500px;
 }
-.aboutImage{
+
+.aboutImage {
   width: 80%;
 }
 
-@media (max-width: 768px) {
-  .hero{
-    margin-bottom: 40px;
-    height: 100vh;
-    padding: 0px 20px;
+@media (max-width: 1024px) {
+
+  .hero,
+  .about {
+    gap: 25px;
+    padding: 35px 30px;
   }
-  .hero, .about{
+
+  .heroImage {
+    width: 95%;
+  }
+
+  .aboutImage {
+    width: 90%;
+  }
+
+}
+
+@media (max-width: 768px) {
+
+  .hero,
+  .about {
     flex-direction: column;
     align-items: center;
     justify-content: center;
+    text-align: left;
+    gap: 25px;
+    padding: 40px 20px;
   }
-  .heroPic, .aboutPic{
-    justify-content: center;
-  }
-  .heroImage{
-    margin-top: 30px;
-    width: 90%;
-  }
-  .heroText{
-    margin-top: -70px;
-    line-height: 30px;
-  }
-  .about{
-    margin-top: 50px;
-    padding: 20px;
-  }
-  .aboutPic{
-    display: none;
-  }
-  .aboutImage{
-    width: 90%;
+
+  .hero {
+    min-height: auto;
   }
   .aboutText{
-    width: 350px;
     text-align: center;
-    line-height: 25px;
   }
-}
-@media (min-width: 768px) {
-  .hero{
-    margin-top: 60px;
-  } 
-}
-@media (max-width: 992px) {
-  
-  .heroText{
-    margin-top: 20px;
+
+  .heroText,
+  .aboutText {
+    width: 100%;
+    max-width: 500px;
   }
+
+  .heroText h2,
+  .aboutText h2 {
+    font-size: clamp(28px, 6vw, 36px);
+  }
+
+  .heroText p,
+  .aboutText p {
+    font-size: 15px;
+  }
+
+  .heroPic,
+  .aboutPic {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .heroImage {
+    width: 100%;
+    max-width: 500px;
+    max-height: 400px;
+  }
+
+  .aboutImage {
+    width: 90%;
+  }
+
+  .aboutPic {
+    display: none;
+  }
+
 }
 
-@media (min-width: 1100px) {
-  .heroText{
-    margin-top: -50px;
+@media (max-width: 480px) {
+
+  .hero,
+  .about {
+    padding: 30px 16px;
+    gap: 20px;
   }
-}
+
+  .heroText h2,
+  .aboutText h2 {
+    font-size: 29px;
+    line-height: 1.15;
+  }
+
+  .heroText p,
+  .aboutText p {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .heroText button {
+    padding: 11px 22px;
+    font-size: 13px;
+  }
+
+  .heroImage {
+    width: 100%;
+    border-radius: 15px;
+  }
+
+  .aboutText {
+    width: 100%;
+  }
+
+} 
+

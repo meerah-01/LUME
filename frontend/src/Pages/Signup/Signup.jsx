@@ -1,8 +1,9 @@
 import API_URL from '../../config/api'
 import './Signup.css'
 import signup1 from '../../assets/signup2.JPG'
+import { Link } from 'react-router-dom'
 import { useState } from 'react'
-import { useNavigate } from 'react-router'
+import { useNavigate } from 'react-router-dom'
 
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { library } from '@fortawesome/fontawesome-svg-core'
@@ -13,11 +14,11 @@ import { fab } from '@fortawesome/free-brands-svg-icons'
 
 library.add(fas, far, fab)
 
-export function Signup() {
+export function Signup({ active, setActive }) {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [active, setActive] = useState(true);
+  
   const [error, setError] = useState('');
 
   const showPassword = () => {
@@ -34,7 +35,7 @@ export function Signup() {
     e.preventDefault();
 
     try {
-      const response = await fetch(`${API_URL}/signup`, {
+      const response = await fetch(`${API_URL}/api/signup`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -72,12 +73,12 @@ export function Signup() {
             <div className='signupForm'>
               <label htmlFor="name">Full Name </label>
               <input type="text" id='name' value={name}
-                onChange={(e) => setName(e.target.value)} />
+                onChange={(e) => setName(e.target.value)} required/>
             </div>
             <div className='signupForm'>
               <label htmlFor="email">Email </label>
               <input type="email" id='email' value={email}
-                onChange={(e) => setEmail(e.target.value)} />
+                onChange={(e) => setEmail(e.target.value)} required/>
             </div>
             <div className='signupForm'>
               <div className='passwordLabel'>
@@ -85,9 +86,13 @@ export function Signup() {
                 <button type="button" onClick={showPassword}>{active ? <FontAwesomeIcon icon="fa-solid fa-eye"/> : <FontAwesomeIcon icon="fa-solid fa-eye-slash"/>}</button>
                </div>
               <input type={active ? "password" : "text"} id='password' value={password}
-                onChange={(e) => setPassword(e.target.value)} />
+                onChange={(e) => setPassword(e.target.value)} required/>
             </div>
             <button type="submit" className='signBtn'>Sign Up</button>
+            <p className='loginAccount'>
+              Already have an account?
+              <Link to="/login">Login</Link>
+          </p>
           </form>
         </div>
       </div>

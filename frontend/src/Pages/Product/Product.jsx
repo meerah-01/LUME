@@ -8,15 +8,55 @@ import collection1 from '../../assets/coat.JPG'
 import collection2 from '../../assets/scandals.JPG'
 import collection3 from '../../assets/trousers.jpeg'
 
-export function Product ({count, setCount}) {
+export function Product ({setCart}) {
 
-  const addCount = () => {
-    setCount(count + 1);
-  }
+  const products = [
+    {
+    id: 1,
+    name: 'Brown shirt',
+    price: 400,
+    image: product3
+    },
+    {
+    id: 2,
+    name: 'Brown Heel',
+    price: 400,
+    image: product2
+    },
+    {
+    id: 3,
+    name: 'Cream Knit Sweater',
+    price: 200,
+    image: product1
+    },
+    {
+    id: 4,
+    name: 'Brown vest',
+    price: 500,
+    image: product4
+    }
+]
 
+const addToCart = (product) => {
+  setCart(prevCart => {
+    const existingProduct = prevCart.find(
+      item => item.id === product.id
+    );
+
+    if (existingProduct) {
+      return prevCart.map(item =>
+        item.id === product.id
+          ? {...item, quantity: item.quantity + 1}
+          : item
+      );
+    }
+
+    return [...prevCart, {...product, quantity: 1}];
+  });
+}
   return (
     <>
-     <div className='productSection'>
+     <div className='productSection' id='products'>
        <div className='heading'>
         <h2>Bestsellers</h2>
        </div>
@@ -25,25 +65,25 @@ export function Product ({count, setCount}) {
           <img src={product3} />
           <p className='productName'>Brown shirt</p>
           <p className='price'>$400</p>
-          <button onClick={addCount}>ADD TO CART</button>
+          <button onClick={() => addToCart(products[0])}>ADD TO CART</button>
         </div>
         <div className='productCard'>
           <img src={product2} />
           <p className='productName'>Brown Heel</p>
           <p className='price'>$400</p>
-          <button onClick={addCount}>ADD TO CART</button>
+          <button onClick={() => addToCart(products[1])}>ADD TO CART</button>
         </div>
         <div className='productCard'>
           <img src={product1} />
           <p className='productName'>Cream Knit Sweater</p>
           <p className='price'>$200</p>
-          <button onClick={addCount}>ADD TO CART</button>
+          <button onClick={() => addToCart(products[2])}>ADD TO CART</button>
         </div>
         <div className='productCard'>
           <img src={product4} />
           <p className='productName'>Brown Vest</p>
           <p className='price'>$500</p>
-          <button onClick={addCount}>ADD TO CART</button>
+          <button onClick={() => addToCart(products[3])}>ADD TO CART</button>
         </div> 
        </div>
        <div className='collection'>

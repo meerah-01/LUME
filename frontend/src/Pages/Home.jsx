@@ -3,19 +3,22 @@ import { About } from "./About/About"
 import { Product } from "./Product/Product"
 import { Footer } from "./Footer/Footer"
 import { Navbar } from "../components/Navbar/Navbar"
+import { useEffect } from "react"
 
-import { useState } from 'react'
 
-export function Home () {
- 
-  const [count, setCount] = useState(0)
+
+export function Home ({cart, setCart}) {
+   
+   useEffect(() => {
+  console.log(cart)
+}, [cart])
 
   return (
     <>
-    <Navbar count={count}/>
+    <Navbar count={cart.reduce((total, item) => total + item.quantity, 0)}/>
     <Hero/>
     <About/>
-    <Product count={count} setCount={setCount}/>
+    <Product setCart={setCart}/>
     <Footer/>
     </>
   )

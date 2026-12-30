@@ -1,0 +1,188 @@
+* {
+  box-sizing: border-box;
+}
+
+.loginContainer {
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+  justify-content: center;
+  align-items: center;
+  padding: 40px clamp(20px, 8vw, 150px);
+  font-family: 'Karla', serif;
+  color: #382A23;
+}
+
+.mainForm {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 550px;
+  background-color: white;
+  padding: 40px clamp(20px, 3vw, 45px);
+  border-radius: 15px;
+}
+
+.mainForm h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(28px, 3vw, 36px);
+  margin-bottom: 20px;
+}
+
+.mainForm p {
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.mainForm form {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  width: 100%;
+}
+
+.loginForm {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+.loginForm label {
+  color: #382A23;
+}
+
+.loginForm input {
+  width: 100%;
+  max-width: 400px;
+  padding: 10px 0;
+  border: none;
+  border-bottom: 1px solid black;
+  background-color: transparent;
+  font-family: inherit;
+  font-size: 15px;
+}
+
+.loginForm input:focus {
+  outline: none;
+  border-bottom: 2px solid #896A56;
+}
+
+.loginPasswordLabel {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  max-width: 400px;
+}
+
+.loginPasswordLabel button {
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+  color: #382A23;
+  font-size: 15px;
+}
+
+.loginBtn {
+  border: none;
+  padding: 12px 40px;
+  background-color: #382A23;
+  color: #FCF8F3;
+  width: 100%;
+  max-width: 300px;
+  border-radius: 20px;
+  margin-top: 5px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 15px;
+}
+
+.loginBtn:hover {
+  background-color: #896A56;
+}
+
+.loginError {
+  color: red;
+  font-size: 14px;
+}
+
+@media (max-width: 1024px) {
+  .loginContainer {
+    padding: 30px 40px;
+  }
+
+  .loginLeft,
+  .mainForm {
+    min-height: 500px;
+  }
+
+  .mainForm {
+    padding: 30px 25px;
+  }
+}
+
+@media (max-width: 768px) {
+  .loginContainer {
+    min-height: 100vh;
+    padding: 30px 20px;
+  }
+
+  .loginLeft {
+    display: none;
+  }
+
+  .mainForm {
+    flex: unset;
+    width: 100%;
+    max-width: 500px;
+    min-height: auto;
+    padding: 40px 30px;
+    border-radius: 15px;
+  }
+
+  .loginForm input,
+  .loginPasswordLabel {
+    max-width: 100%;
+  }
+
+  .loginBtn {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .loginContainer {
+    padding: 15px;
+  }
+
+  .mainForm {
+    padding: 30px 20px;
+  }
+
+  .mainForm h2 {
+    font-size: 27px;
+  }
+
+  .mainForm p {
+    font-size: 14px;
+  }
+
+  .mainForm form {
+    gap: 22px;
+  }
+
+  .loginBtn {
+    padding: 12px 20px;
+  }
+}
+
+@media (max-width: 350px) {
+  .mainForm {
+    padding: 25px 15px;
+  }
+
+  .mainForm h2 {
+    font-size: 24px;
+  }
+}

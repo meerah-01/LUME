@@ -1,3 +1,6 @@
+const dns = require("node:dns");
+dns.setServers(["8.8.8.8", "1.1.1.1"]);
+
 require("dotenv").config()
 const express = require("express");
 const mongoose = require("mongoose");
@@ -15,7 +18,6 @@ app.use("/api", authRoutes)
 const PORT = process.env.PORT || 7000;
 const MONGO_URL = process.env.MONGO_URI;
 
-console.log("Mongo URI:", JSON.stringify(MONGO_URL?.slice(0, 20)));
 
 app.get("/", (req, res) => {
    res.send("Backend is running")
