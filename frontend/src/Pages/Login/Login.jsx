@@ -1,4 +1,5 @@
 import './Login.css'
+import API_URL from '../../config/api'
 import {Link } from 'react-router-dom'
 import { useNavigate } from 'react-router-dom'
 import { useState } from 'react'
@@ -34,7 +35,7 @@ const handleLogin = async (e) => {
   try {
     setLoading(true);
 
-    const response = await fetch('http://localhost:7000/api/login', {
+    const response = await fetch(`${API_URL}/api/login`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json'
