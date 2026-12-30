@@ -17,6 +17,7 @@
   border: none;
   font-size: 20px;
   color: #382A23;
+  cursor: pointer;
 }
 .sidebar.active {
   transform: translateX(0);
