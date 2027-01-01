@@ -48,7 +48,7 @@
 }
 .cartDetails1 {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   place-items: center;
   gap: 30px;
   margin-left: -200px;
@@ -79,6 +79,13 @@
 .quantityBtn{
   background: transparent;
   border: none;
+}
+.delBtn{
+  background: transparent;
+  border: none;
+  color: #382A23;
+  cursor: pointer;
+  margin-left: 10px;
 }
 .totalPrice {
   display: flex;
@@ -187,19 +194,10 @@
     width: 110px;
     height: 130px;
   }
-  .cartDetails h3 {
-    font-size: 14px;
-  }
-  .cartDetails1{
-    margin-left: -90px;
+  .layoutBtn{
+    display: none
   }
   .quantityBtn{
-    font-size: 10px;
-  }
-  .layoutBtn{
-    margin-top: 15px;
-  }
-  .itemQuantity1, .itemQuantity2{
     font-size: 10px;
   }
 }

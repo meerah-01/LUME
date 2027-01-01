@@ -18,7 +18,7 @@ export function Signup({ active, setActive }) {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  
+  const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
   const showPassword = () => {
@@ -35,6 +35,8 @@ export function Signup({ active, setActive }) {
     e.preventDefault();
 
     try {
+      setLoading(true);
+
       const response = await fetch(`${API_URL}/api/signup`, {
         method: 'POST',
         headers: {
@@ -57,6 +59,8 @@ export function Signup({ active, setActive }) {
 
     } catch (error) {
       console.error('Signup error:', error);
+    } finally{
+      setLoading(false)
     }
   }
   return (
@@ -88,7 +92,7 @@ export function Signup({ active, setActive }) {
               <input type={active ? "password" : "text"} id='password' value={password}
                 onChange={(e) => setPassword(e.target.value)} required/>
             </div>
-            <button type="submit" className='signBtn'>Sign Up</button>
+            <button type="submit" disabled={loading}className='signBtn'>{loading ? 'Signing in....' : 'Sign Up'}</button>
             <p className='loginAccount'>
               Already have an account?
               <Link to="/login">Login</Link>

@@ -60,6 +60,12 @@ const decreaseQuantity = (id) => {
     return calculateTotal() + shippingFee()
   }
 
+  const removeFromCart = (id) => {
+  setCart(prevCart =>
+    prevCart.filter(item => item.id !== id)
+  );
+};
+
   return (
     <>
      <Navbar/>
@@ -77,7 +83,8 @@ const decreaseQuantity = (id) => {
             <div className={design ? 'cartItem1' : 'cartItem2'} key={item.id}>
 
               <img src={item.image} alt={item.name}/>
-
+              
+              
               <div className={design ? 'cartDetails1' : 'cartDetails2'}>
                 <h3>{item.name}</h3>
                 <p className='itemPrice'>${item.price}</p>
@@ -89,7 +96,9 @@ const decreaseQuantity = (id) => {
                   <button onClick={() => increaseQuantity(item.id)} className='quantityBtn'>
                     <FontAwesomeIcon icon="fa-solid fa-plus"/>
                   </button>
-                 
+                 <button className='delBtn' onClick={() => removeFromCart(item.id)}>
+                <FontAwesomeIcon icon="fa-solid fa-trash" />
+              </button>
                 </div>
               </div>
             </div>

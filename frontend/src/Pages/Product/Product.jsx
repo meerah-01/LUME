@@ -7,8 +7,12 @@ import product4 from '../../assets/brown-vest.JPG'
 import collection1 from '../../assets/coat.JPG'
 import collection2 from '../../assets/scandals.JPG'
 import collection3 from '../../assets/trousers.jpeg'
+import { useEffect, useState } from 'react'
+
 
 export function Product ({setCart}) {
+
+  const [isAdded, setIsAdded] = useState(null);
 
   const products = [
     {
@@ -50,10 +54,27 @@ const addToCart = (product) => {
           : item
       );
     }
-
     return [...prevCart, {...product, quantity: 1}];
   });
+
 }
+
+ useEffect(() => {
+     if (isAdded !== null) {
+      const timer = setTimeout(() => {
+        setIsAdded(null);
+      }, 1000);
+      return () => clearTimeout(timer);
+     }
+  }, [isAdded]);
+
+
+const addCart = (product) => {
+  addToCart(product);
+  setIsAdded(product.id);
+}
+
+
   return (
     <>
      <div className='productSection' id='products'>
@@ -65,25 +86,25 @@ const addToCart = (product) => {
           <img src={product3} />
           <p className='productName'>Brown shirt</p>
           <p className='price'>$400</p>
-          <button onClick={() => addToCart(products[0])}>ADD TO CART</button>
+          <button onClick={() => addCart(products[0])}>{isAdded === products[0].id ? 'ADDED' : 'ADD TO CART'}</button>
         </div>
         <div className='productCard'>
           <img src={product2} />
           <p className='productName'>Brown Heel</p>
           <p className='price'>$400</p>
-          <button onClick={() => addToCart(products[1])}>ADD TO CART</button>
+          <button onClick={() => addCart(products[1])}>{isAdded === products[1].id  ? 'ADDED' : 'ADD TO CART'}</button>
         </div>
         <div className='productCard'>
           <img src={product1} />
           <p className='productName'>Cream Knit Sweater</p>
           <p className='price'>$200</p>
-          <button onClick={() => addToCart(products[2])}>ADD TO CART</button>
+          <button onClick={() => addCart(products[2])}>{isAdded === products[2].id ? 'ADDED' : 'ADD TO CART'}</button>
         </div>
         <div className='productCard'>
           <img src={product4} />
           <p className='productName'>Brown Vest</p>
           <p className='price'>$500</p>
-          <button onClick={() => addToCart(products[3])}>ADD TO CART</button>
+          <button onClick={() => addCart(products[3])}>{isAdded === products[3].id ? 'ADDED' : 'ADD TO CART'}</button>
         </div> 
        </div>
        <div className='collection'>
